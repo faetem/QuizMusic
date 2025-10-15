@@ -103,7 +103,8 @@ function afficherDifficulte($niveau) {
     <title>QuizMusic 🎵 - Testez vos connaissances musicales !</title>
 
     <!-- Tailwind CSS depuis CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
     <!-- Configuration Tailwind personnalisée -->
     <script>
