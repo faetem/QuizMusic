@@ -125,6 +125,16 @@ $questions_par_theme = [
             'question' => 'Qui a sorti l\'album "good kid, m.A.A.d city" ?',
             'reponses' => ['Kendrick Lamar', 'J. Cole', 'Drake', 'Big Sean'],
             'bonne_reponse' => 0
+        ],
+        [
+            'question' => 'Quelle célèbre artiste de Soul Jay-Z a-t-il samplé dans son morceau "The Story of O.J." ?',
+            'reponses' => ['Anita Baker', 'Nina Simone', 'Etta James', 'Sarah Vaughan'],
+            'bonne_reponse' => 1
+        ],
+        [
+            'question' => 'Avec quel album Tyler, the Creator a-t-il remporté son premier Grammy Awards ?',
+            'reponses' => ['Flower Boy', 'WOLF', 'IGOR', 'CHROMAKOPIA'],
+            'bonne_reponse' => 2
         ]
     ],
     
