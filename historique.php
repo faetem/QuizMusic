@@ -156,10 +156,11 @@ $moyenne = $totalParties > 0 ? round($totalPoints / $totalParties, 1) : 0;
                                 $dateFormatee = $date->format('d/m/Y à H:i');
 
                                 // 📚 Formatage du temps
-                                $tempsAffiche = $score['temps_seconde'] ?
-                                    floor($score['temps_seconde'] / 60) . 'min ' . ($score['temps_seconde'] % 60) . 's' :
-                                    '-';
-                                ?>
+                                // $tempsSeconde = $score['temps_seconde'] ?? null;
+                                // $tempsAffiche = $score['temps_seconde'] ?
+                                //     floor($score['temps_seconde'] / 60) . 'min ' . ($score['temps_seconde'] % 60) . 's' :
+                                //     '-';
+                                // ?>
                                 <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors <?php echo $index % 2 === 0 ? 'bg-white' : 'bg-gray-50'; ?>">
                                     <!-- Thème -->
                                     <td class="p-4">
@@ -187,12 +188,12 @@ $moyenne = $totalParties > 0 ? round($totalPoints / $totalParties, 1) : 0;
 
                                     <!-- Temps -->
                                     <td class="p-4 text-center text-gray-600">
-                                        ⏱️ <?php echo $tempsAffiche; ?>
+                                        ⏱️ - <!--<?php echo $tempsAffiche; ?>-->
                                     </td>
 
                                     <!-- Date -->
                                     <td class="p-4 text-gray-600">
-                                        <?php echo $dateFormatee; ?>
+                                        <!--<?php echo $dateFormatee; ?>-->
                                     </td>
                                 </tr>
                             <?php endforeach; ?>

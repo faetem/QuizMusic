@@ -85,7 +85,7 @@ function afficherDifficulte($niveau) {
         <nav class="flex justify-between items-center mb-8">
             <div class="text-white">
                 <h2 class="text-xl font-semibold">
-                    👋 Bienvenue, <?php echo htmlspecialchars($_SESSION['user_pseudo']); ?> !
+                    👋 Bienvenue, <strong><a href="profile.php"><?php echo htmlspecialchars($_SESSION['user_pseudo']); ?></a></strong> !
                 </h2>
             </div>
 

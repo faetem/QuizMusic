@@ -252,6 +252,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $_SESSION['dernier_theme'] = $theme;
     $_SESSION['total_questions'] = count($questions);  // count() = nombre d'éléments
     
+    // 🔑 Sauvegarde dans la base de données
+    require_once 'classes/Database.php';  // Assure-toi que $pdo est disponible
+    $stmt = $pdo->prepare("
+    INSERT INTO parties (user_id, theme, score, total_questions, temps_seconde)
+    VALUES (:user_id, :theme, :score, :total_questions, :temps_seconde, NOW())
+    ");
+    $tempsSeconde = $_SESSION['temps_quiz'] ?? null;
+    $stmt->execute([
+        'user_id' => $_SESSION['user_id'],
+        'theme' => $theme,
+        'score' => $score,
+        'total_questions' => count($questions),
+        'temps_seconde' => $tempsSeconde  // optionnel
+    ]);
+
     // 📚 CONCEPT : Redirection après traitement
     // Pattern POST-REDIRECT-GET : toujours rediriger après un POST
     header('Location: resultat.php');

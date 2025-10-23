@@ -22,6 +22,9 @@ class User {
         $this->id = $id;
         $this->pseudo = $pseudo;
         $this->email = $email;
+
+        // Connexion PDO
+        $this->pdo = Database::getConnexion();
     }
 
     /**
@@ -144,10 +147,23 @@ class User {
             LIMIT 20                          -- Seulement les 20 derniers
         ";
 
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute([$this->id]);
+        $stmt = $pdo->prepare("
+            SELECT theme, score, total_questions, date_partie AS date_jeu
+            FROM parties
+            WHERE user_id = :user_id
+            ORDER BY date_partie DESC
+        ");
+        $stmt->execute(['user_id' => $this->id]);
+        $parties = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        return $stmt->fetchAll();
+        // Ajouter emoji et titre
+        foreach ($parties as &$p) {
+            $info = $themes_info[$p['theme']] ?? ['titre' => $p['theme'], 'emoji' => '❓'];
+            $p['theme_titre'] = $info['titre'];
+            $p['emoji'] = $info['emoji'];
+        }
+
+        return $parties;
     }
 
     // ====== GETTERS ======
